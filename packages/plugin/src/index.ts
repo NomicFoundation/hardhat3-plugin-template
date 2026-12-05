@@ -1,10 +1,10 @@
 import { task } from "hardhat/config";
 import { ArgumentType } from "hardhat/types/arguments";
-import type { HardhatPlugin } from "hardhat/types/plugins";
+import { definePlugin } from "hardhat/plugins";
 
 import "./type-extensions.js";
 
-const plugin: HardhatPlugin = {
+export default definePlugin({
   id: "hardhat-my-plugin",
   hookHandlers: {
     config: () => import("./hooks/config.js"),
@@ -21,6 +21,4 @@ const plugin: HardhatPlugin = {
       .setAction(() => import("./tasks/my-task.js"))
       .build(),
   ],
-};
-
-export default plugin;
+});
